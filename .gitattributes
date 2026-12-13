@@ -1,0 +1,13 @@
+# Konsistensi line ending lintas OS (Windows host, Linux build).
+# Paksa LF untuk kode & skrip supaya Makefile/shell tetap jalan di Linux.
+* text=auto eol=lf
+
+*.c    text eol=lf
+*.h    text eol=lf
+*.md   text eol=lf
+Makefile text eol=lf
+*.sh   text eol=lf
+
+# File biner: jangan diutak-atik.
+*.pdf  binary
+*.iso  binary
