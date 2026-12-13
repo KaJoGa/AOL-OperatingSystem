@@ -1,0 +1,26 @@
+# ===== JANGAN commit hal-hal besar / lokal =====
+
+# ISO installer Linux (gigabytes; bukan bagian proyek)
+*.iso
+
+# SharedFolder = folder mount VM lokal tiap orang, bukan bagian proyek.
+# Tiap anggota mengatur shared folder VM-nya sendiri; cukup clone repo ini
+# ke dalam shared folder itu di mesin masing-masing.
+SharedFolder/
+
+# ===== Artefak build C (tiap orang build sendiri dengan `make`) =====
+timeshare-sim/timeshare
+timeshare
+*.o
+*.out
+*.exe
+
+# ===== File sementara / editor / OS =====
+*.tmp
+*.log
+*~
+.goutputstream-*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
