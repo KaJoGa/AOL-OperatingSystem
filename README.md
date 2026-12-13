@@ -1,6 +1,6 @@
 # AOL Operating System — Simulasi Time-Sharing (C, Signals & Timers)
 
-Repo tugas kelompok mata kuliah Sistem Operasi (`FM-BINUS-AE-FSM-144/R1`).
+Repo tugas AOL Operating System.
 Program utama ada di folder [`timeshare-sim/`](timeshare-sim/).
 
 ## Isi repo (fungsi tiap folder/file)
