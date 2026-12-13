@@ -1,17 +1,19 @@
 # Time-Sharing System Simulation (C, Signals & Timers)
 
-Tugas AOL Operating System.
+Program simulasi time-sharing untuk tugas AOL Operating System.
+(Info repo & cara kerja kelompok ada di README root, satu folder di atas.)
 
-Program ini mensimulasikan **time-sharing nyata** di Linux: sebuah *scheduler*
-(proses induk) membagi CPU ke beberapa proses anak asli (`fork()`) secara
-*round-robin*, memakai **timer** (`setitimer`/`SIGALRM`) dan **signal**
-(`SIGSTOP`/`SIGCONT`/`SIGCHLD`/`SIGINT`).
+Sebuah *scheduler* (proses induk) membagi CPU ke beberapa proses anak asli
+(`fork()`) secara *round-robin*, memakai **timer** (`setitimer`/`SIGALRM`) dan
+**signal** (`SIGSTOP`/`SIGCONT`/`SIGCHLD`/`SIGINT`). Yang menghentikan dan
+melanjutkan proses adalah kernel Linux, jadi ini time-sharing nyata, bukan loop
+pura-pura.
 
 ## Build
 
 ```bash
 sudo apt update && sudo apt install build-essential   # gcc + make
-make
+make                                                   # -> ./timeshare
 ```
 
 Kompilasi bersih tanpa warning (`-Wall -Wextra -O2`).
@@ -19,14 +21,12 @@ Kompilasi bersih tanpa warning (`-Wall -Wextra -O2`).
 ## Run
 
 ```bash
-./timeshare                              # demo bawaan: -w 6,3,5,2, semua arrival 0
-./timeshare -q 1000                      # quantum 1 detik (enak buat direkam)
-./timeshare -q 1000 -w 4,2,3             # beban kerja kustom
+./timeshare                                 # demo bawaan: -w 6,3,5,2, semua arrival 0
+./timeshare -q 1000                         # quantum 1 detik (enak buat direkam)
+./timeshare -q 1000 -w 4,2,3                # beban kerja kustom
 ./timeshare -q 1000 -w 5,3,4,2 -a 0,0,2,3   # proses datang bertahap (arrival)
-make demo                                # shortcut skenario arrival bertahap
+make demo                                   # shortcut skenario arrival bertahap
 ```
-
-Opsi:
 
 | Flag | Arti | Default |
 |------|------|---------|
@@ -40,18 +40,7 @@ Jumlah proses mengikuti panjang `-w`. Satu *work unit* = menghitung bilangan
 prima dalam satu jendela angka besar (kerja CPU nyata, bisa di-*preempt* kapan
 saja oleh kernel).
 
-## Struktur
-
-```
-timeshare-sim/
-├── include/   pcb.h, scheduler.h, worker.h   # struct & kontrak antar modul
-├── src/       main.c      # parse argumen (-q -w -a), bangun Config
-│              scheduler.c # handler signal, timer, loop round-robin, metrik
-│              worker.c    # kerja CPU-bound proses anak + lapor progres
-├── Makefile
-├── README.md
-└── docs/      01..04 (panduan ringkas untuk dibaca & bahan video)
-```
+Daftar command lengkap + banyak kombinasi ada di `docs/05-command-cheatsheet.md`.
 
 ## Dokumentasi (baca sebelum rekam video)
 
